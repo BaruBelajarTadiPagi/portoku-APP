@@ -39,9 +39,14 @@ jobs:
           cp .env.example .env
           php artisan key:generate
           sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env
-          touch database/database.sqlite
+          sed -i 's/^DB_DATABASE=.*/DB_DATABASE=\/tmp\/testing.sqlite/' .env
+          touch /tmp/testing.sqlite
 
       - name: Run tests
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: /tmp/testing.sqlite
+          APP_ENV: testing
         run: php artisan test
 
       - name: Install Node dependencies
